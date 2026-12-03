@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 void encoding() {
-
+// bramuzzo è gay
 }
 
 int main() {
