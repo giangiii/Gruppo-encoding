@@ -7,7 +7,7 @@ void encoding(char v[], int dim) {
         if (v[i] == v[i + 1]) {
             conta++;
         } else {
-            printf("%d%c", conta, v[i]);
+            printf("%c%d", conta, v[i]);
             conta = 1;
         }
     }
