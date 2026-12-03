@@ -2,25 +2,29 @@
 #include <stdio.h>
 
 void encoding(char v[], int dim) {
-    if (dim <= 0) return;
-
-    int contaChar = 1;
-
+    int conta = 1;
     for (int i = 0; i < dim; i++) {
-        // Se non siamo all'ultimo elemento e il prossimo carattere è uguale, incrementa
-        if (i + 1 < dim && v[i] == v[i + 1]) {
-            contaChar++;
+        if (v[i] == v[i + 1]) {
+            conta++;
         } else {
-            // Fine della sequenza: stampa conteggio e carattere, poi resetta
-            printf("%d%c", contaChar, v[i]);
-            contaChar = 1;
+            printf("%d%c", conta, v[i]);
+            conta = 1;
         }
     }
-    printf("\n");
 }
 
 int main() {
-    char stringa[10] = {'a', 'a', 'a', 'b', 'b', 'c', 'c', 'c', 'c', 'c'};
-    encoding(stringa, 10);
+    char stringa[100];
+    int dim = 0;
+
+    printf("Inserisci una parola: ");
+    scanf("%s", stringa);
+
+
+    while (stringa[dim] != '\0') {
+        dim++;
+    }
+
+    encoding(stringa, dim);
     return 0;
 }
