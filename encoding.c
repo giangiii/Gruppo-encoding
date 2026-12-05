@@ -7,7 +7,12 @@ void encoding(char v[], int dim) {
         if (v[i] == v[i + 1]) {
             conta++;
         } else {
-            printf("%c%d", v[i], conta);
+            if (conta > 1) {
+                printf("%c%d", v[i], conta);
+            } else {
+                // sarebbe inutile stampare 1 davanti ai caratteri singoli, è uno spreco di memoria
+                printf("%c", v[i]);
+            }
             conta = 1;
         }
     }
@@ -39,9 +44,11 @@ int main() {
 
     printf("Inserisci una parola: ");
     scanf("%s", stringa);
+
     while (stringa[dim] != '\0') {
         dim++;
     }
+
     encoding(stringa, dim);
 
     char codice[100];
@@ -49,9 +56,11 @@ int main() {
 
     printf("Inserisci una stringa codificata: ");
     scanf("%s", codice);
+
     while (codice[dimCodice] != '\0') {
         dimCodice++;
     }
+
     decoding(codice, dimCodice);
 
     return 0;
