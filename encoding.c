@@ -1,10 +1,17 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
-void encoding(char v[], int dim) {
+int lunghezza(const char s[]) {
+    int dim = 0;
+    while (s[dim] != '\0') {
+        dim++;
+    }
+    return dim;
+}
+
+void encoding(const char v[], int dim) {
     int conta = 1;
     for (int i = 0; i < dim; i++) {
-        // Controllo i + 1 < dim per evitare di leggere fuori dai limiti dell'array
         if (i + 1 < dim && v[i] == v[i + 1]) {
             conta++;
         } else {
@@ -19,20 +26,26 @@ void encoding(char v[], int dim) {
     printf("\n");
 }
 
-void decoding(char v[], int dim) {
+int decoding(const char v[], int dim) {
     int i = 0;
     while (i < dim) {
         char lettera = v[i];
+
+        if (lettera >= '0' && lettera <= '9') {
+            printf("\nErrore: cifra '%c' in posizione %d senza lettera prima.\n", lettera, i);
+            return 0;
+        }
         i++;
 
         int conta = 0;
+        int haNumero = 0;
         while (i < dim && v[i] >= '0' && v[i] <= '9') {
             conta = conta * 10 + (v[i] - '0');
+            haNumero = 1;
             i++;
         }
 
-        // FIX: Se non c'era alcun numero dopo la lettera, significa che compare 1 volta
-        if (conta == 0) {
+        if (!haNumero) {
             conta = 1;
         }
 
@@ -41,32 +54,42 @@ void decoding(char v[], int dim) {
         }
     }
     printf("\n");
+    return 1;
 }
 
-int main() {
+int contieneCifre(const char s[]) {
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] >= '0' && s[i] <= '9') {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int main(void) {
     char stringa[100];
-    int dim = 0;
 
     printf("Inserisci una parola: ");
-    scanf("%99s", stringa);
-
-    while (stringa[dim] != '\0') {
-        dim++;
+    if (scanf("%99s", stringa) != 1) {
+        printf("Errore di lettura.\n");
+        return 1;
     }
 
-    encoding(stringa, dim);
+    if (contieneCifre(stringa)) {
+        printf("Errore: la parola non deve contenere cifre.\n");
+    } else {
+        encoding(stringa, lunghezza(stringa));
+    }
 
     char codice[100];
-    int dimCodice = 0;
 
     printf("Inserisci una stringa codificata: ");
-    scanf("%99s", codice);
-
-    while (codice[dimCodice] != '\0') {
-        dimCodice++;
+    if (scanf("%99s", codice) != 1) {
+        printf("Errore di lettura.\n");
+        return 1;
     }
 
-    decoding(codice, dimCodice);
+    decoding(codice, lunghezza(codice));
 
     return 0;
 }
