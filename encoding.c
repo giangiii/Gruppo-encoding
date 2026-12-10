@@ -1,95 +1,105 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
-int lunghezza(const char s[]) {
-    int dim = 0;
-    while (s[dim] != '\0') {
-        dim++;
-    }
-    return dim;
-}
+void codifica(char v[], int dim) {
+    int precedente = -1;
+    int conta = 0;
 
-void encoding(const char v[], int dim) {
-    int conta = 1;
     for (int i = 0; i < dim; i++) {
-        if (i + 1 < dim && v[i] == v[i + 1]) {
-            conta++;
-        } else {
-            if (conta > 1) {
-                printf("%c%d", v[i], conta);
-            } else {
-                printf("%c", v[i]);
+        unsigned char c = v[i];
+        for (int b = 7; b >= 0; b--) {
+            int bit = (c >> b) & 1;
+            if (bit == precedente) {
+                conta++;
             }
-            conta = 1;
+            else {
+                if (conta > 0) {
+                    printf("%d%c", conta, precedente == 0 ? '#' : '@');
+                }
+                precedente = bit;
+                conta = 1;
+            }
         }
+    }
+    if (conta > 0) {
+        printf("%d%c", conta, precedente == 0 ? '#' : '@');
     }
     printf("\n");
 }
 
-int decoding(const char v[], int dim) {
+void decodifica(char v[], int dim) {
     int i = 0;
+    int byte = 0;
+    int nBit = 0;
+
     while (i < dim) {
-        char lettera = v[i];
-
-        if (lettera >= '0' && lettera <= '9') {
-            printf("\nErrore: cifra '%c' in posizione %d senza lettera prima.\n", lettera, i);
-            return 0;
-        }
-        i++;
-
         int conta = 0;
-        int haNumero = 0;
         while (i < dim && v[i] >= '0' && v[i] <= '9') {
             conta = conta * 10 + (v[i] - '0');
-            haNumero = 1;
             i++;
         }
 
-        if (!haNumero) {
-            conta = 1;
+        if (conta == 0 || i >= dim) {
+            printf("\nErrore: manca il numero o il simbolo.\n");
+            return;
         }
+
+        int bit;
+        if (v[i] == '#') {
+            bit = 0;
+        }
+        else if (v[i] == '@') {
+            bit = 1;
+        }
+        else {
+            printf("\nErrore: simbolo '%c' non valido.\n", v[i]);
+            return;
+        }
+        i++;
 
         for (int j = 0; j < conta; j++) {
-            printf("%c", lettera);
+            byte = byte * 2 + bit;
+            nBit++;
+            if (nBit == 8) {
+                printf("%c", byte);
+                byte = 0;
+                nBit = 0;
+            }
         }
+    }
+
+    if (nBit != 0) {
+        printf("\nErrore: il numero di bit non e' multiplo di 8.\n");
+        return;
     }
     printf("\n");
-    return 1;
-}
-
-int contieneCifre(const char s[]) {
-    for (int i = 0; s[i] != '\0'; i++) {
-        if (s[i] >= '0' && s[i] <= '9') {
-            return 1;
-        }
-    }
-    return 0;
 }
 
 int main(void) {
     char stringa[100];
+    char codice[2000];
+    int dim = 0;
+    int dimCodice = 0;
 
-    printf("Inserisci una parola: ");
-    if (scanf("%99s", stringa) != 1) {
-        printf("Errore di lettura.\n");
+    printf("Inserisci una frase: ");
+    if (scanf(" %99[^\n]", stringa) != 1) {
         return 1;
     }
-
-    if (contieneCifre(stringa)) {
-        printf("Errore: la parola non deve contenere cifre.\n");
-    } else {
-        encoding(stringa, lunghezza(stringa));
+    while (stringa[dim] != '\0') {
+        dim++;
     }
 
-    char codice[100];
+    codifica(stringa, dim);
 
     printf("Inserisci una stringa codificata: ");
-    if (scanf("%99s", codice) != 1) {
-        printf("Errore di lettura.\n");
+    if (scanf(" %1999[^\n]", codice) != 1) {
         return 1;
     }
+    while (codice[dimCodice] != '\0') {
+        dimCodice++;
+    }
 
-    decoding(codice, lunghezza(codice));
+    decodifica(codice, dimCodice);
 
     return 0;
 }
