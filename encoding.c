@@ -6,23 +6,36 @@ void codifica(char v[], int dim) {
     int conta = 0;
 
     for (int i = 0; i < dim; i++) {
-        unsigned char c = v[i];
-        for (int b = 7; b >= 0; b--) {
-            int bit = (c >> b) & 1;
+        unsigned char c = (unsigned char)v[i];
+        int divisore = 128;
+
+        for (int b = 0; b < 8; b++) {
+            int bit = c / divisore;
+            c = c % divisore;
+            divisore = divisore / 2;
+
             if (bit == precedente) {
                 conta++;
-            }
-            else {
+            } else {
                 if (conta > 0) {
-                    printf("%d%c", conta, precedente == 0 ? '#' : '@');
+                    if (precedente == 0) {
+                        printf("%d#", conta);
+                    } else {
+                        printf("%d@", conta);
+                    }
                 }
                 precedente = bit;
                 conta = 1;
             }
         }
     }
+
     if (conta > 0) {
-        printf("%d%c", conta, precedente == 0 ? '#' : '@');
+        if (precedente == 0) {
+            printf("%d#", conta);
+        } else {
+            printf("%d@", conta);
+        }
     }
     printf("\n");
 }
@@ -31,9 +44,11 @@ void decodifica(char v[], int dim) {
     int i = 0;
     int byte = 0;
     int nBit = 0;
+    int peso = 128;
 
     while (i < dim) {
         int conta = 0;
+
         while (i < dim && v[i] >= '0' && v[i] <= '9') {
             conta = conta * 10 + (v[i] - '0');
             i++;
@@ -47,23 +62,26 @@ void decodifica(char v[], int dim) {
         int bit;
         if (v[i] == '#') {
             bit = 0;
-        }
-        else if (v[i] == '@') {
+        } else if (v[i] == '@') {
             bit = 1;
-        }
-        else {
+        } else {
             printf("\nErrore: simbolo '%c' non valido.\n", v[i]);
             return;
         }
         i++;
 
         for (int j = 0; j < conta; j++) {
-            byte = byte * 2 + bit;
+            if (bit == 1) {
+                byte = byte + peso;
+            }
+            peso = peso / 2;
             nBit++;
+
             if (nBit == 8) {
-                printf("%c", byte);
+                printf("%c", (unsigned char)byte);
                 byte = 0;
                 nBit = 0;
+                peso = 128;
             }
         }
     }
