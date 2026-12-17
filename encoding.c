@@ -74,12 +74,12 @@ void decodifica(char codice[], int dim) {
             return;
         }
 
-        printf("%c", (unsigned char)byte);
+        printf("%c", (char)byte);
     }
     printf("\n");
 }
 
-int main(void) {
+int main() {
     char stringa[100];
     char codice[1000];
     int dim = 0;
