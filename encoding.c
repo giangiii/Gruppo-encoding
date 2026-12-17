@@ -1,6 +1,31 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
+int convertiBinario(char c) {
+    int numero = (int)c;
+    int quoziente = 0;
+    int r = 0;
+
+    do {
+        quoziente = numero / 2;
+        r = 
+    } while (quoziente != 0);
+
+    int resti[r];
+
+    return NULL;
+}
+
+int trasformaBit(char v[], int dim) {
+    char charCorrente;
+    int codiceBit = 0;
+
+    for (int i = 0; i < dim; i++) {
+        charCorrente = v[i];
+        codiceBit += convertiBinario(charCorrente);;
+    }
+}
+
 void codifica(char v[], int dim) {
     int precedente = -1;
     int conta = 0;
@@ -16,11 +41,13 @@ void codifica(char v[], int dim) {
 
             if (bit == precedente) {
                 conta++;
-            } else {
+            }
+            else {
                 if (conta > 0) {
                     if (precedente == 0) {
                         printf("%d#", conta);
-                    } else {
+                    }
+                    else {
                         printf("%d@", conta);
                     }
                 }
@@ -33,7 +60,8 @@ void codifica(char v[], int dim) {
     if (conta > 0) {
         if (precedente == 0) {
             printf("%d#", conta);
-        } else {
+        }
+        else {
             printf("%d@", conta);
         }
     }
@@ -62,9 +90,11 @@ void decodifica(char v[], int dim) {
         int bit;
         if (v[i] == '#') {
             bit = 0;
-        } else if (v[i] == '@') {
+        }
+        else if (v[i] == '@') {
             bit = 1;
-        } else {
+        }
+        else {
             printf("\nErrore: simbolo '%c' non valido.\n", v[i]);
             return;
         }
