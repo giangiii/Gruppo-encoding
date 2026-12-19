@@ -11,16 +11,16 @@ void convertiBinario(char c, int bit[]) {
 }
 
 void aggiungiParita(int bit[], int bitConParita[]) {
-    int uni = 0;
+    int conta_uno = 0;
 
     for (int i = 0; i < 8; i++) {
         bitConParita[i] = bit[i];
         if (bit[i] == 1) {
-            uni++;
+            conta_uno++;
         }
     }
 
-    if (uni % 2 == 0) {
+    if (conta_uno % 2 == 0) {
         bitConParita[8] = 0;
     }
     else {
